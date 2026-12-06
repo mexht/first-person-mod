@@ -40,7 +40,7 @@
 namespace {
 
 constexpr uint32_t kKnownBuild = 1794606036;
-constexpr const char* kVersion = "0.1.0";
+constexpr const char* kVersion = "0.1.1";
 constexpr std::size_t kOffMode = 0x98;       // current view mode (2 = first person)
 constexpr std::size_t kOffRequested = 0xA8;  // requested view mode (-1 = none)
 constexpr std::int32_t kModeFirstPerson = 2;
@@ -247,9 +247,10 @@ bool OnFoot(Entity ped) {
 
 // A consumable is active if its item interaction is running or its prop is
 // still registered in one of the interaction slots ("while holding").
-// True while the ped is in a jump, fall, vault, climb, ragdoll or swim. The
-// head/root height dips during those animations and would otherwise look like
-// a lying pose, flipping the camera every few frames.
+// True while the ped is in a jump, fall, vault, climb, ragdoll, swim, dodge,
+// combat roll, crouch/stealth or combat state. Those animations tuck the head
+// toward the root and would otherwise look like a lying pose, flipping the
+// camera every few frames.
 bool TraversalPose(Entity ped) {
     if (!ped.valid()) return true;
     return PED::IS_PED_JUMPING(ped) || PED::IS_PED_FALLING(ped) || PED::IS_PED_FALLING_OVER(ped) ||
@@ -257,7 +258,10 @@ bool TraversalPose(Entity ped) {
            vh::invoke<BOOL>(0x4972AD4AA69BCBDBull, ped) ||  // _IS_PED_CLIMBING_LADDER
            PED::IS_PED_IN_PARACHUTE_FREE_FALL(ped) || PED::IS_PED_RAGDOLL(ped) ||
            PED::IS_PED_SWIMMING(ped) || PED::IS_PED_DIVING(ped) ||
-           PED::IS_PED_SWIMMING_UNDER_WATER(ped);
+           PED::IS_PED_SWIMMING_UNDER_WATER(ped) || PED::IS_PED_DUCKING(ped) ||
+           PED::GET_PED_IS_DOING_COMBAT_ROLL(ped) || TASK::IS_PED_RUNNING(ped) ||
+           TASK::IS_PED_SPRINTING(ped) || TASK::IS_PED_WALKING(ped) ||
+           PED::IS_PED_IN_COMBAT(ped, Entity{});
 }
 
 // The game's own scripts use the small GTA VI bone tag 21030 for a point on
@@ -272,8 +276,8 @@ bool RestPose(Entity ped) {
     // A valid head bone is clearly above the root when standing (~0.6-1.0 m)
     // and close to it when lying (~0.2-0.3 m). The bounds reject both the
     // all-zero result when the bone is unavailable and the dips from stairs,
-    // landings and traversal animations.
-    return height > 0.12f && height < 0.36f;
+    // landings, crouching and traversal animations.
+    return height > 0.12f && height < 0.32f;
 }
 
 // The current held weapon, 0 when the ped is unarmed or no weapon is out.
@@ -379,11 +383,11 @@ void ScriptMain() {
         if (rawRest) {
             if (restSince == 0) restSince = now;
             notRestSince = 0;
-            if (now - restSince >= 400) restPose = true;
+            if (now - restSince >= 800) restPose = true;
         } else {
             restSince = 0;
             if (notRestSince == 0) notRestSince = now;
-            if (now - notRestSince >= 600) restPose = false;
+            if (now - notRestSince >= 1000) restPose = false;
         }
         if (restPose != lastRestPose) {
             Log("first_person: %s", restPose ? "rest/bed pose: third person" : "leaving rest/bed pose");

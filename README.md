@@ -1,6 +1,6 @@
 # First Person Mod for GTA VI
 
-Version **0.1.0**
+Version **0.1.1**
 
 A ViceHook plugin that enables GTA VI's hidden first-person camera on the Xbox
 Series build `1.0.2.1` (PE timestamp `1794606036`) running under VIctory.
@@ -150,7 +150,10 @@ the wardrobe and clothing-shop UI call it continuously; the gym does not.
 
 The rest check compares the head bone's height with the entity root. A lying
 pose is only accepted while the player is still and not jumping, falling,
-vaulting, climbing, swimming or ragdolling.
+vaulting, climbing, swimming, ragdolling, dodging, combat-rolling,
+crouching/stealthing or in combat. The height band is 0.12-0.32, and the pose
+must hold for 800 ms before entering and 1000 ms before leaving, so traversal
+and stealth transitions do not flip the camera.
 
 ## Limitations
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 - 2026-12-06
+
+- Tighten the lying/rest detector so short vaults, dodges, combat rolls,
+  crouching/stealth transitions and combat poses no longer flicker to third
+  person.
+- Narrow the lying height band and require the pose to hold longer before
+  entering or leaving it.
+
 ## 0.1.0 - 2026-12-06
 
 Initial public release.
