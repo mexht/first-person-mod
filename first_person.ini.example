@@ -1,0 +1,12 @@
+[first_person]
+enabled=1
+in_vehicles=1
+first_person_value=2
+toggle_key=118
+
+[third_person]
+items=1
+input_exclusive=1
+rest_sequence=1
+weapons=1
+repeated_requests=1
