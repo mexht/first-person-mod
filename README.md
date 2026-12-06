@@ -26,7 +26,8 @@ not a detached camera or the phone-glitch camera.
 ## Requirements
 
 - GTA VI Xbox Series build `1.0.2.1`, PE timestamp `1794606036`.
-- VIctory with ViceHook.
+- VIctory with [ViceHook](https://github.com/0x000NULL/vicehook). Install
+  ViceHook by following its [README](https://github.com/0x000NULL/vicehook#readme).
 - The ViceHook SDK headers, and `ViceHook.dll` for linking.
 - MinGW-w64 to build on Linux, or Visual Studio/MSVC to build on Windows.
 
@@ -169,9 +170,11 @@ vaulting, climbing, swimming or ragdolling.
 
 ## Credits
 
-The camera mechanism and the RVA/offset facts come from
-`ChuangHoward902/first_person_native` (MIT) and the camera research it credits
-to ZiZc3. No code is copied from those projects.
+- [ViceHook](https://github.com/0x000NULL/vicehook) by 0x000NULL, the mod
+  loader and SDK this plugin targets.
+- The camera mechanism and the RVA/offset facts come from
+  `ChuangHoward902/first_person_native` (MIT) and the camera research it credits
+  to ZiZc3. No code is copied from those projects.
 
 Created with AI agent assistance: OpenCode with DeepSeek V4.1 Flash.
 
